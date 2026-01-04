@@ -49,12 +49,13 @@ static Sound sound_open;
 static Sound sound_win;
 static Sound sound_exlode;
 
+static bool loadedTiles;
 static bool endgame;
 
 static block map[mapSizeX][mapSizeY];
 
 int main() {
-
+	loadedTiles = false;
 
 	InitWindow(ScreenWidth, ScreenHeight, "Minesweeper - Dionixx");
 	
@@ -157,7 +158,7 @@ void InitGame() {
 	}
 	for (int x = 0; x < mapSizeX; x ++) {
 		for (int y = 0; y < mapSizeY; y ++) {
-			InitTile(map[x][y]);
+			if (!loadedTiles) InitTile(map[x][y]);
 			if (map[x][y].value != -1) map[x][y].value = CheckForValue(x, y);
 		}
 	}
@@ -171,6 +172,7 @@ void InitGame() {
 			map[x][y].ready = true;
 		}
 	}
+	loadedTiles = true;
 
 }
 
